@@ -1,0 +1,39 @@
+# Every 30 minutes (or by hand: Actions > feed > Run workflow) the feed is
+# rebuilt from the latest releases of herdr-app and herdr-core, and committed
+# when something changed. GitHub Pages serves this branch as the feed.
+# GitHub turns scheduled workflows off after 60 days without a commit here:
+# then enable this workflow again in the Actions tab after the next release.
+name: feed
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Rebuild the feed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          APP_REPO: ${{ github.repository_owner }}/herdr-app
+          CORE_REPO: ${{ github.repository_owner }}/herdr-core
+        run: python3 scripts/feed.py
+      - name: Commit what changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "no new release"; exit 0; fi
+          versions=$(for k in app core; do [ -f $k/latest.json ] && printf '%s %s ' $k "$(python3 -c "import json;print(json.load(open('$k/latest.json'))['version'])")"; done)
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "feed: ${versions% }"
+          git push
