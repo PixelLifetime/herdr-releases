@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "generation": 1,
+  "notes": "**Updates come from this fork's own releases.** `hc update` and the installer read https://pixellifetime.github.io/herdr-releases and never contact releases.herdr.dev.",
+  "targets": {
+    "linux-x86_64": {
+      "url": "https://github.com/PixelLifetime/herdr-core/releases/download/v1.0.0/herdr-core-linux-x86_64.tar.gz",
+      "sha256": "41b3698ae87fa1445510ada8d14a90536f51c5b0740ad4548ad9b9390ac99c67"
+    }
+  }
+}
