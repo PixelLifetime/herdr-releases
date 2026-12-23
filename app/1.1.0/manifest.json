@@ -1,0 +1,11 @@
+{
+  "version": "1.1.0",
+  "core_min": "1.1.0",
+  "notes": "Herdr 1.1.0",
+  "targets": {
+    "linux-x86_64": {
+      "url": "https://github.com/PixelLifetime/herdr-app/releases/download/v1.1.0/herdr-app-linux-x86_64.tar.gz",
+      "sha256": "99a879f65458070a50964c673b646af5f347e2ce27357d07e92d879ab1e06c4d"
+    }
+  }
+}

@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "generation": 1,
-  "notes": "**Updates come from this fork's own releases.** `hc update` and the installer read https://pixellifetime.github.io/herdr-releases and never contact releases.herdr.dev.",
+  "notes": "**Kept terminals bring their program back** after a reboot, a crash or a core stop, if the program tells the terminal how to resume it (OSC 7577).",
   "targets": {
     "linux-x86_64": {
-      "url": "https://github.com/PixelLifetime/herdr-core/releases/download/v1.0.0/herdr-core-linux-x86_64.tar.gz",
-      "sha256": "41b3698ae87fa1445510ada8d14a90536f51c5b0740ad4548ad9b9390ac99c67"
+      "url": "https://github.com/PixelLifetime/herdr-core/releases/download/v1.1.0/herdr-core-linux-x86_64.tar.gz",
+      "sha256": "0485eab5f31b0622c923fb49bd9a781a7c49653e29525b70b8c868a6eef55d5e"
     }
   }
 }
